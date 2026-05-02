@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USMA 2026 | SALAH.DADDI</title>
+    <style>
+        :root {
+            --red: #d90429;
+            --black: #000000;
+            --dark: #121212;
+            --gold: #efac05;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--dark);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--red);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .menu-btn { font-size: 28px; cursor: pointer; color: var(--white); }
+        .logo-nav { height: 45px; }
+
+        /* Sidebar */
+        .sidebar {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            right: 0;
+            background-color: var(--dark);
+            overflow-x: hidden;
+            transition: 0.5s;
+            border-left: 2px solid var(--red);
+        }
+
+        .sidebar-header { padding: 20px; background: var(--red); text-align: center; cursor: pointer; }
+        .sidebar h3 { padding: 15px 25px 5px; color: var(--gold); font-size: 18px; }
+        .sidebar a { padding: 10px 35px; text-decoration: none; color: #bbb; display: block; border-bottom: 1px solid #222; }
+
+        /* Sections */
+        section { padding: 40px 20px; border-bottom: 1px solid #222; }
+        .title-sec { color: var(--red); border-right: 5px solid var(--gold); padding-right: 15px; margin-bottom: 25px; }
+        
+        .content-box { background: #1a1a1a; padding: 20px; border-radius: 12px; margin-bottom: 20px; }
+
+        /* Players List Styling */
+        .players-full-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .player-badge {
+            background: linear-gradient(135deg, var(--red), #800000);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            min-width: 120px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .pos-title {
+            color: var(--gold);
+            text-align: center;
+            margin: 20px 0 10px;
+            font-size: 1.2rem;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+
+        /* Ticket Box */
+        .ticket-box { background: linear-gradient(45deg, #1a1a1a, #330000); border: 2px solid var(--gold); padding: 20px; border-radius: 15px; text-align: center; }
+        .btn-ticket { background: var(--gold); color: black; padding: 12px 25px; border-radius: 25px; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 15px; }
+
+        /* Table Style */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; text-align: center; border: 1px solid #333; }
+        th { background-color: var(--red); color: white; }
+
+        footer { background: #000; padding: 40px; text-align: center; border-top: 2px solid var(--red); }
+        .signature { font-size: 24px; color: var(--gold); margin-top: 15px; font-weight: bold; letter-spacing: 2px; }
+
+        .up-btn { position: fixed; bottom: 20px; left: 20px; background: var(--red); width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; }
+    </style>
+</head>
+<body>
+
+    <div id="mySidebar" class="sidebar">
+        <div class="sidebar-header" onclick="closeNav()">إغلاق القائمة ×</div>
+        <h3>🔴 الفريق الأول</h3>
+        <a href="#players">قائمة اللاعبين</a>
+        <a href="#staff">الطاقم الفني</a>
+        <a href="#matches">جدول المباريات</a>
+        <h3>🏛️ النادي</h3>
+        <a href="#history">تاريخ النادي</a>
+        <a href="#trophies">إنجازات النادي</a>
+        <a href="#tickets">حجز التذاكر</a>
+    </div>
+
+    <div class="navbar">
+        <span class="menu-btn" onclick="openNav()">&#9776;</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/USM_Alger_logo.png" class="logo-nav">
+        <span style="font-weight: bold;">USMA PRO</span>
+    </div>
+
+    <section>
+        <div style="background: linear-gradient(45deg, #450000, var(--red)); padding: 30px; border-radius: 15px; text-align: center;">
+            <h2 style="margin: 0;">⏳ العد التنازلي للنهائي</h2>
+            <p>اتحاد العاصمة 🆚 الزمالك</p>
+            <div id="countdown" style="font-size: 1.6rem; font-weight: bold; color: var(--gold);"></div>
+        </div>
+    </section>
+
+    <section id="tickets">
+        <div class="ticket-box">
+            <h2 style="color: var(--gold); margin-top: 0;">🎫 منصة تذكرتي</h2>
+            <p>الموقع يفتح قبل المباراة بـ 48 إلى 72 ساعة.</p>
+            <a href="https://tadkirati.mjs.gov.dz" target="_blank" class="btn-ticket">رابط موقع تذكرتي</a>
+        </div>
+    </section>
+
+    <section id="matches">
+        <h2 class="title-sec">📅 جدول المباريات</h2>
+        <div class="content-box">
+            <table>
+                <thead>
+                    <tr>
+                        <th>المنافس</th>
+                        <th>التاريخ</th>
+                        <th>المسابقة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>الزمالك (ذهاب)</td>
+                        <td>9 ماي 2026</td>
+                        <td>نهائي الكاف</td>
+                    </tr>
+                    <tr>
+                        <td>الزمالك (عودة)</td>
+                        <td>16 ماي 2026</td>
+                        <td>نهائي الكاف</td>
+                    </tr>
+                    <tr>
+                        <td>شبيبة القبائل</td>
+                        <td>22 ماي 2026</td>
+                        <td>البطولة الوطنية</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="players">
+        <h2 class="title-sec">👕 قائمة اللاعبين 2026</h2>
+        <div class="content-box">
+            
+            <div class="pos-title">🧤 حراسة المرمى</div>
+            <div class="players-full-list">
+                <div class="player-badge">أسامة بن بوط</div>
+                <div class="player-badge">كمال سوفي</div>
+                <div class="player-badge">عبد المومن سيفور</div>
+            </div>
+
+            <div class="pos-title">🛡️ خط الدفاع</div>
+            <div class="players-full-list">
+                <div class="player-badge">سعدي رضواني</div>
+                <div class="player-badge">إلياس الشتي</div>
+                <div class="player-badge">أشرف عبادة</div>
+                <div class="player-badge">تشي مالون</div>
+                <div class="player-badge">عماد الدين عزي</div>
+                <div class="player-badge">حسين دهيري</div>
+                <div class="player-badge">آدم عليلات</div>
+                <div class="player-badge">نبيل لعمارة</div>
+                <div class="player-badge">وليد كوردي</div>
+            </div>
+
+            <div class="pos-title">⚙️ خط الوسط</div>
+            <div class="players-full-list">
+                <div class="player-badge">زكريا دراوي</div>
+                <div class="player-badge">إسلام ميريلي</div>
+                <div class="player-badge">إبراهيم بن زازة</div>
+                <div class="player-badge">أداليد تيرازاس</div>
+                <div class="player-badge">آيمي تندينغ</div>
+                <div class="player-badge">عمر بولاراس</div>
+            </div>
+
+            <div class="pos-title">⚽ خط الهجوم</div>
+            <div class="players-full-list">
+                <div class="player-badge">حسام الدين غشة</div>
+                <div class="player-badge">أحمد خالدي</div>
+                <div class="player-badge">رياض بن عياد</div>
+                <div class="player-badge">غلودي ليكونزا</div>
+                <div class="player-badge">إيمانويل إرنست</div>
+                <div class="player-badge">محمد بودربالة</div>
+                <div class="player-badge">منصف بوطاوية</div>
+                <div class="player-badge">درامان كاماغاتي</div>
+                <div class="player-badge">غيلس قناوي</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="staff">
+        <h2 class="title-sec">👔 الطاقم الفني</h2>
+        <div class="content-box">
+            <p>👨‍🏫 <b>المدرب الرئيسي:</b> لامين ندياي</p>
+            <p>🧤 <b>مدرب الحراس:</b> فريد بلملاط</p>
+            <p>📂 <b>المدير الرياضي:</b> بلال دزيري</p>
+        </div>
+    </section>
+
+    <section id="trophies">
+        <h2 class="title-sec">🏆 الألقاب والإنجازات</h2>
+        <div class="players-full-list">
+            <div class="card" style="padding: 20px; background:#1a1a1a; border-radius:10px; border-bottom:4px solid var(--gold); text-align:center;"><h3>10</h3><p>كأس الجمهورية</p></div>
+            <div class="card" style="padding: 20px; background:#1a1a1a; border-radius:10px; border-bottom:4px solid var(--red); text-align:center;"><h3>8</h3><p>بطولة وطنية</p></div>
+            <div class="card" style="padding: 20px; background:#1a1a1a; border-radius:10px; border-bottom:4px solid var(--gold); text-align:center;"><h3>2</h3><p>ألقاب إفريقية</p></div>
+        </div>
+    </section>
+
+    <a href="#" class="up-btn">↑</a>
+
+    <footer>
+        <p>اتحاد العاصمة - سوسطارة 🔴⚫</p>
+        <div class="signature">صمم من طرف SALAH.DADDI</div>
+    </footer>
+
+    <script>
+        function openNav() { document.getElementById("mySidebar").style.width = "280px"; }
+        function closeNav() { document.getElementById("mySidebar").style.width = "0"; }
+
+        var finalDate = new Date("May 9, 2026 20:00:00").getTime();
+        setInterval(function() {
+            var now = new Date().getTime();
+            var d = finalDate - now;
+            var days = Math.floor(d / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((d % (1000 * 60)) / 1000);
+            document.getElementById("countdown").innerHTML = days + " أيام و " + hours + " ساعات و " + minutes + " دقائق ";
+        }, 1000);
+    </script>
+</body>
+</html>
